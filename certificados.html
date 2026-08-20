@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificados · Sol Avellaneda</title>
+<meta name="description" content="Sol Avellaneda — Economía Internacional (UNMSM). Mercados de capitales, inversiones y análisis financiero.">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#fafaf8; --text:#1f2328; --text-secondary:#57606a;
+  --text-muted:#8b949e; --border:#e8e6e1; --accent:#b7791f; --accent-strong:#8a5a12;
+  --chip-bg:#f5efe4; --chip-text:#7a5312; --link:#1a5fb4;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14161a; --bg-soft:#1a1d22; --text:#e8eaed; --text-secondary:#a9b1bb;
+  --text-muted:#7b8593; --border:#2b2f36; --accent:#e0a94a; --accent-strong:#f0bd6c;
+  --chip-bg:#2a2214; --chip-text:#e0b26b; --link:#7cb0f0;
+}}
+:root[data-theme="dark"]{
+  --bg:#14161a; --bg-soft:#1a1d22; --text:#e8eaed; --text-secondary:#a9b1bb;
+  --text-muted:#7b8593; --border:#2b2f36; --accent:#e0a94a; --accent-strong:#f0bd6c;
+  --chip-bg:#2a2214; --chip-text:#e0b26b; --link:#7cb0f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 32px;border-bottom:1px solid var(--border);max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.topnav .brand{font-weight:700;font-size:1.15rem;color:var(--text)}
+.topnav .brand:hover{text-decoration:none}
+.topnav nav{display:flex;gap:22px;flex-wrap:wrap}
+.topnav nav a{color:var(--text-secondary);font-size:.95rem;font-weight:500;padding-bottom:3px}
+.topnav nav a:hover{color:var(--accent);text-decoration:none}
+.topnav nav a.active{color:var(--text);border-bottom:2px solid var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 32px 72px;display:grid;
+  grid-template-columns:250px 1fr;gap:56px;align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:34px;padding:28px 20px 56px}
+  .topnav{padding:14px 20px}.topnav nav{gap:16px}}
+.sidebar{text-align:center;position:sticky;top:28px}
+@media (max-width:820px){.sidebar{position:static}}
+.sidebar img{display:block;margin:0 auto 18px;width:170px;height:170px;
+  object-fit:cover;border-radius:50%;background:var(--bg-soft)}
+.sidebar h1{font-size:1.35rem;margin:0 0 10px;line-height:1.3}
+.tags{list-style:none;padding:0;margin:0 0 6px;color:var(--text-secondary);font-size:.92rem}
+.tags li{margin-bottom:3px}
+.follow-label{text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;
+  color:var(--text-muted);margin:24px 0 10px;font-weight:700}
+.social{list-style:none;padding:0;margin:0;display:inline-block;text-align:left}
+.social li{margin-bottom:9px}
+.social a{display:flex;align-items:center;gap:9px;color:var(--text-secondary);font-size:.93rem}
+.social a:hover{color:var(--accent);text-decoration:none}
+.social svg{width:16px;height:16px;flex:none}
+main>section{margin-bottom:40px}
+main p{margin:0 0 14px}
+.lead{font-size:1.02rem}
+.page-title{font-size:1.7rem;margin:0 0 6px;letter-spacing:-.01em}
+.page-sub{color:var(--text-secondary);margin:0 0 30px}
+h2.section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:8px;
+  margin:0 0 20px;font-weight:700}
+.entry{margin-bottom:26px}
+.entry-head{display:flex;justify-content:space-between;align-items:baseline;
+  flex-wrap:wrap;gap:4px 16px}
+.entry-title{font-weight:700;color:var(--text)}
+.entry-org{color:var(--accent-strong);font-weight:600;font-size:.95rem}
+.entry-date{color:var(--text-muted);font-size:.84rem;white-space:nowrap}
+.entry ul{margin:9px 0 0;padding-left:19px;color:var(--text-secondary)}
+.entry ul li{margin-bottom:5px}
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:var(--bg-soft)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;
+  flex-wrap:wrap;gap:4px 14px;margin-bottom:3px}
+.card-title{font-weight:700;color:var(--text)}
+.card-org{color:var(--accent-strong);font-weight:600;font-size:.92rem}
+.card-date{color:var(--text-muted);font-size:.83rem;white-space:nowrap}
+.card-desc{color:var(--text-secondary);font-size:.93rem;margin-top:6px}
+.card-links{margin-top:9px;display:flex;gap:14px;flex-wrap:wrap;font-size:.87rem}
+.card-links a{font-weight:600}
+.badge{display:inline-block;background:var(--chip-bg);color:var(--chip-text);
+  padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;vertical-align:middle;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip-bg);color:var(--chip-text);padding:5px 12px;
+  border-radius:999px;font-size:.84rem;font-weight:600}
+.skill-row{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;
+  align-items:center;margin-bottom:10px;font-size:.92rem}
+.skill-row b{font-weight:600}
+@media (max-width:520px){.skill-row{grid-template-columns:1fr;gap:2px}}
+.note{border-left:3px solid var(--accent);background:var(--bg-soft);
+  padding:12px 16px;border-radius:0 8px 8px 0;color:var(--text-secondary);
+  font-size:.9rem;margin:20px 0}
+footer{text-align:center;color:var(--text-muted);font-size:.84rem;
+  padding:26px 20px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html">Sol Avellaneda</a>
+  <nav><a href="index.html">Inicio</a><a href="experiencia.html">Experiencia</a><a href="certificados.html" class="active">Certificados</a><a href="cv.html">CV</a></nav>
+</header>
+<div class="wrap">
+<aside class="sidebar">
+  <img src="data:image/jpeg;base64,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" alt="Foto de Sol Avellaneda">
+  <h1>Sol Avellaneda</h1>
+  <ul class="tags">
+    <li>Economía Internacional · UNMSM</li>
+    <li>Mercados de capitales e inversiones</li>
+    <li>Lima, Perú</li>
+  </ul>
+  <div class="follow-label">Contacto</div>
+  <ul class="social">
+    <li><a href="mailto:sol.avellaneda.sanchez@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email</a></li>
+    <li><a href="https://www.linkedin.com/in/avellanedasanchezsol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3a1.97 1.97 0 100 3.94 1.97 1.97 0 000-3.94zM20.44 20h-3.37v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V20H9.67V8.5h3.24v1.57h.05c.45-.86 1.56-1.77 3.21-1.77 3.43 0 4.27 2.26 4.27 5.2V20z"/></svg> LinkedIn</a></li>
+    <li><a href="https://github.com/solavellaneda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg> GitHub</a></li>
+  </ul>
+</aside>
+<main>
+
+<h1 class="page-title">Certificados</h1>
+<p class="page-sub">Programas, cursos y credenciales completadas.</p>
+
+<section>
+  <h2 class="section-title">Finanzas, inversiones y mercados</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">NetValU Immersion Program 2025</span>
+        <span class="card-date">Ene. &ndash; Abr. 2025</span>
+      </div>
+      <div class="card-org">NetValU &middot; Ruta de Finanzas Corporativas</div>
+      <div class="card-desc">An&aacute;lisis y diagn&oacute;stico financiero de empresas, valorizaci&oacute;n por descuento de flujos de caja, elaboraci&oacute;n de reportes y presentaciones corporativas. Tasa de admisi&oacute;n menor al 12%.</div>
+      <div class="card-links"><a href="certificados/netvalu-immersion-2025.pdf" target="_blank" rel="noopener">Ver diploma &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Programa Profesional de Inversiones</span>
+        <span class="card-date">Ene. &ndash; Mar. 2026</span>
+      </div>
+      <div class="card-org">Good Finance</div>
+      <div class="card-desc">Construcci&oacute;n de un portafolio multi-activo (renta fija, renta variable y mercados privados) con presentaci&oacute;n de tesis en formato comit&eacute;. M&eacute;tricas de riesgo-retorno, duration, convexidad y spreads de cr&eacute;dito con Bloomberg y Morningstar.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Alternative Investing Essentials &mdash; Understanding Capital Markets 2.0</span>
+        <span class="card-date">Ene. 2026</span>
+      </div>
+      <div class="card-org">Apollo Academy</div>
+      <div class="card-desc">Fundamentos de mercados de capitales e inversiones alternativas. Acreditado con 1 cr&eacute;dito de educaci&oacute;n continua CFP e IWI.</div>
+      <div class="card-links"><a href="certificados/apollo-capital-markets.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Fundamentos Burs&aacute;tiles</span>
+        <span class="card-date">Mar. 2026</span>
+      </div>
+      <div class="card-org">Borsista</div>
+      <div class="card-desc">15 horas de clases: industria burs&aacute;til, instrumentos de inversi&oacute;n, operaciones burs&aacute;tiles e indicadores fundamentales de valores.</div>
+      <div class="card-links"><a href="certificados/fundamentos-bursatiles.pdf" target="_blank" rel="noopener">Ver constancia &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Bootcamp Women in Trading<span class="badge">1ra edici&oacute;n</span></span>
+        <span class="card-date">2026</span>
+      </div>
+      <div class="card-org">WomenBiz</div>
+      <div class="card-desc">Formaci&oacute;n en trading y mercados financieros dirigida a mujeres.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Liderazgo y empleabilidad</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Aspire Leaders Program 2025</span>
+        <span class="card-date">May. 2025</span>
+      </div>
+      <div class="card-org">Aspire Institute &middot; fundado en Harvard University</div>
+      <div class="card-desc">40 horas de coursework en liderazgo, pensamiento cr&iacute;tico, comunicaci&oacute;n e impacto social.</div>
+      <div class="card-links"><a href="certificados/aspire-leaders-2025.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Santander Course &mdash; Skills for Work 2026</span>
+        <span class="card-date">2026</span>
+      </div>
+      <div class="card-org">Santander Open Academy</div>
+      <div class="card-desc">Plaza obtenida tras el proceso de selecci&oacute;n. Programa de desarrollo de habilidades para el entorno laboral.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Voluntariado &quot;Talentos en Acci&oacute;n&quot;</span>
+        <span class="card-date">Jul. &ndash; Dic. 2024</span>
+      </div>
+      <div class="card-org">PRONABEC &middot; Ministerio de Educaci&oacute;n del Per&uacute;</div>
+      <div class="card-desc">Talento Gu&iacute;a en la l&iacute;nea de Mentor&iacute;a: acompa&ntilde;amiento a un becario de Beca 18 y facilitaci&oacute;n de talleres grupales.</div>
+      <div class="card-links"><a href="certificados/pronabec-talentos-en-accion.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Datos, an&aacute;lisis y tecnolog&iacute;a</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">DAT4CCI&Oacute;N &mdash; Datat&oacute;n Regional para la Igualdad 2026</span>
+        <span class="card-date">Abr. 2026</span>
+      </div>
+      <div class="card-org">Datat&oacute;n regional &middot; Am&eacute;rica Latina y el Caribe</div>
+      <div class="card-desc">Desarrollo de soluciones basadas en datos para visibilizar brechas de g&eacute;nero y promover acciones orientadas a la igualdad en la regi&oacute;n.</div>
+      <div class="card-links"><a href="certificados/dataton-dat4ccion-2026.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Especialista en Microsoft Excel Profesional</span>
+        <span class="card-date">2025</span>
+      </div>
+      <div class="card-org">C&aacute;mara de Comercio Exterior</div>
+      <div class="card-desc">180 horas. Niveles b&aacute;sico a avanzado, dashboards, macros, Visual Basic, Power Query y Power BI.</div>
+      <div class="card-links"><a href="certificados/excel-camara-comercio.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Especialista en Microsoft Excel</span>
+        <span class="card-date">2025</span>
+      </div>
+      <div class="card-org">Excel 12 en 1</div>
+      <div class="card-desc">180 horas. Excel financiero, Power Pivot, Power Map, gr&aacute;ficos avanzados y macros.</div>
+      <div class="card-links"><a href="certificados/excel-especialista.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Excel Crash Course</span>
+        <span class="card-date">Feb. 2025</span>
+      </div>
+      <div class="card-org">Wall Street Oasis</div>
+      <div class="card-desc">Modelado y funciones de Excel aplicadas a finanzas.</div>
+      <div class="card-links"><a href="certificados/wso-excel.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">PowerPoint Crash Course</span>
+        <span class="card-date">Feb. 2025</span>
+      </div>
+      <div class="card-org">Wall Street Oasis</div>
+      <div class="card-desc">Construcci&oacute;n de presentaciones y materiales de banca de inversi&oacute;n.</div>
+      <div class="card-links"><a href="certificados/wso-powerpoint.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Introduction to Python</span>
+        <span class="card-date">Feb. 2026</span>
+      </div>
+      <div class="card-org">DataCamp</div>
+      <div class="card-desc">4 horas. Fundamentos del lenguaje, tipos de datos y NumPy.</div>
+      <div class="card-links"><a href="certificados/datacamp-introduction-python.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Intermediate Python</span>
+        <span class="card-date">Feb. 2026</span>
+      </div>
+      <div class="card-org">DataCamp</div>
+      <div class="card-desc">4 horas. Visualizaci&oacute;n con Matplotlib, diccionarios, pandas y control de flujo.</div>
+      <div class="card-links"><a href="certificados/datacamp-intermediate-python.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Claude 101</span>
+        <span class="card-date">Ago. 2026</span>
+      </div>
+      <div class="card-org">Anthropic Academy</div>
+      <div class="card-desc">Fundamentos de uso de modelos de lenguaje aplicados al trabajo.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Introduction to Claude Cowork</span>
+        <span class="card-date">Ago. 2026</span>
+      </div>
+      <div class="card-org">Anthropic Academy</div>
+      <div class="card-desc">Automatizaci&oacute;n de tareas y flujos de trabajo con agentes de IA.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Idiomas</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Ingl&eacute;s &mdash; Nivel Avanzado</span>
+        <span class="card-date">Jun. 2021 &ndash; May. 2022</span>
+      </div>
+      <div class="card-org">Hemingway English School</div>
+      <div class="card-desc">590 horas lectivas. Fon&eacute;tica, gram&aacute;tica, conversaci&oacute;n, composici&oacute;n y metodolog&iacute;a.</div>
+      <div class="card-links"><a href="certificados/ingles-avanzado.pdf" target="_blank" rel="noopener">Ver certificado &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer>© 2026 Sol Avellaneda</footer>
+<script>
+/* Oculta los enlaces a certificados cuyo PDF todavia no esta subido al repositorio. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.card-links a[href$=".pdf"]').forEach(function (a) {
+    var kill = function () {
+      var box = a.closest('.card-links');
+      a.remove();
+      if (box && !box.querySelector('a')) box.remove();
+    };
+    fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+      var ct = r.headers.get('content-type') || '';
+      if (!r.ok || ct.indexOf('html') !== -1) kill();
+    }).catch(kill);
+  });
+});
+</script></body>
+</html>
